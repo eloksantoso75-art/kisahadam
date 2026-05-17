@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Kisah Nabi Adam a.s.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+* { font-family: 'Nunito', sans-serif; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes starSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.float { animation: float 3s ease-in-out infinite; }
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+.pulse-btn:hover { animation: pulse 0.6s ease infinite; }
+.star-spin { animation: starSpin 2s linear infinite; }
+.page { display:none; }
+.page.active { display:block; }
+.drag-item { cursor:grab; user-select:none; }
+.drag-item:active { cursor:grabbing; }
+.drop-zone { min-height:44px; }
+.drop-zone.highlight { border-color:#10b981; background:#ecfdf5; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50"><div id="page-home" class="page active fade-in">
+    <div class="min-h-full flex flex-col items-center justify-center p-6 text-center">
+     <div class="float mb-6">
+      <div class="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center shadow-lg"><span class="text-5xl">🕌</span>
+      </div>
+     </div>
+     <h1 id="main-title" class="text-3xl md:text-4xl font-extrabold text-emerald-800 mb-2">Belajar Kisah Nabi Adam a.s.</h1>
+     <p class="text-emerald-600 mb-6 text-lg">Ayo belajar kisah nabi pertama! ✨</p>
+     
+     <div class="mb-6 w-full max-w-xs text-left bg-white p-4 rounded-2xl shadow-md border border-emerald-100">
+      <label class="block text-emerald-800 text-sm font-bold mb-2">Nama Murid:</label>
+      <input id="nama-murid" type="text" class="w-full border-2 border-emerald-200 rounded-xl p-3 text-center font-bold text-emerald-800 focus:border-emerald-500 outline-none transition" placeholder="Ketik namamu sebelum mulai...">
+     </div>
+
+     <div class="grid gap-4 w-full max-w-xs"><button onclick="showPage('materi')" class="pulse-btn bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center gap-3 justify-center text-lg transition"><i data-lucide="book-open" class="w-6 h-6"></i>Mulai Belajar</button> <button onclick="showPage('games')" class="pulse-btn bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center gap-3 justify-center text-lg transition"><i data-lucide="gamepad-2" class="w-6 h-6"></i>Permainan Edukasi</button> <button onclick="showPage('quiz')" class="pulse-btn bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center gap-3 justify-center text-lg transition"><i data-lucide="clipboard-check" class="w-6 h-6"></i>Uji Kemampuan</button> <button onclick="showPage('scores')" class="pulse-btn bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center gap-3 justify-center text-lg transition"><i data-lucide="trophy" class="w-6 h-6"></i>Lihat Skor</button>
+     </div>
+     <div class="mt-8 flex gap-3 text-3xl"><span class="float" style="animation-delay:0.2s">⭐</span> <span class="float" style="animation-delay:0.5s">🌙</span> <span class="float" style="animation-delay:0.8s">☪️</span>
+     </div>
+    </div>
+   </div><div id="page-materi" class="page fade-in">
+    <div class="min-h-full p-4 md:p-8 max-w-2xl mx-auto"><button onclick="showPage('home')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Beranda</button>
+     <div id="materi-content"></div>
+     <div class="flex justify-between mt-6"><button id="btn-prev" onclick="materiNav(-1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i>Kembali</button> <button id="btn-next" onclick="materiNav(1)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition">Lanjut<i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+     </div>
+    </div>
+   </div><div id="page-games" class="page fade-in">
+    <div class="min-h-full p-6 max-w-md mx-auto flex flex-col items-center justify-center"><button onclick="showPage('home')" class="self-start mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Beranda</button>
+     <h2 class="text-2xl font-extrabold text-emerald-800 mb-6">🎮 Permainan Edukasi</h2>
+     <div class="grid gap-4 w-full"><button onclick="startGame('scramble')" class="pulse-btn bg-purple-500 hover:bg-purple-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg text-lg transition">🔤 Scramble Kata</button> <button onclick="startGame('susun')" class="pulse-btn bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg text-lg transition">📝 Susun Kata</button> <button onclick="startGame('jodoh')" class="pulse-btn bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg text-lg transition">🔗 Menjodohkan</button>
+     </div>
+    </div>
+   </div><div id="page-scramble" class="page fade-in">
+    <div class="min-h-full p-4 md:p-8 max-w-md mx-auto"><button onclick="showPage('games')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Kembali</button>
+     <h2 class="text-2xl font-extrabold text-purple-700 mb-4">🔤 Scramble Kata</h2>
+     <p class="text-gray-600 mb-4">Susun huruf acak menjadi kata yang benar!</p>
+     <div id="scramble-area"></div>
+    </div>
+   </div><div id="page-susun" class="page fade-in">
+    <div class="min-h-full p-4 md:p-8 max-w-md mx-auto"><button onclick="showPage('games')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Kembali</button>
+     <h2 class="text-2xl font-extrabold text-pink-700 mb-4">📝 Susun Kata</h2>
+     <p class="text-gray-600 mb-4">Susun kata menjadi kalimat yang benar!</p>
+     <div id="susun-area"></div>
+    </div>
+   </div><div id="page-jodoh" class="page fade-in">
+    <div class="min-h-full p-4 md:p-8 max-w-lg mx-auto"><button onclick="showPage('games')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Kembali</button>
+     <h2 class="text-2xl font-extrabold text-orange-700 mb-4">🔗 Menjodohkan</h2>
+     <p class="text-gray-600 mb-4">Pasangkan dengan benar!</p>
+     <div id="jodoh-area"></div>
+    </div>
+   </div><div id="page-quiz" class="page fade-in">
+    <div class="min-h-full p-4 md:p-8 max-w-2xl mx-auto"><button onclick="showPage('home')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Beranda</button>
+     <h2 class="text-2xl font-extrabold text-cyan-800 mb-4">📋 Uji Kemampuan</h2>
+     <div id="quiz-area"></div>
+    </div>
+   </div><div id="page-scores" class="page fade-in">
+    <div class="min-h-full p-6 max-w-md mx-auto"><button onclick="showPage('home')" class="mb-4 text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="arrow-left" class="w-5 h-5"></i>Beranda</button>
+     <h2 class="text-2xl font-extrabold text-amber-700 mb-6">🏆 Skor Tertinggi</h2>
+     <div id="scores-area"></div>
+    </div>
+   </div><div id="page-cert" class="page fade-in">
+    <div class="min-h-full p-6 flex items-center justify-center">
+     <div class="bg-white border-4 border-amber-400 rounded-3xl p-8 max-w-md text-center shadow-2xl">
+      <div class="text-5xl mb-4 star-spin inline-block">
+        ⭐
+      </div>
+      <h2 class="text-2xl font-extrabold text-amber-700 mb-2">SERTIFIKAT</h2>
+      <p class="text-gray-600 mb-4">Alhamdulillah, kamu telah menyelesaikan pembelajaran Kisah Nabi Adam a.s.</p>
+      <div class="bg-amber-50 rounded-xl p-4 mb-4">
+       <p class="text-lg font-bold text-emerald-700" id="cert-score"></p>
+      </div>
+      <p class="text-emerald-600 font-bold text-lg mb-4">Sangat Baik! 🎉</p><button onclick="showPage('home')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl transition">Kembali ke Beranda</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// --- KONFIGURASI LINK SPREADSHEET (GOOGLE APPS SCRIPT) ---
+const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbz9pRyuvPJwx1gTuZ_Tkqfpd0H4JOuznFKv9CUZ9Xhjk5WHw0eOH35GcF4DF9pJV5Th/exec"; 
+
+function kirimProgres(namaAktivitas, statusSkor) {
+  const namaMurid = document.getElementById('nama-murid').value.trim();
+  if (!namaMurid) return; // Mencegah kirim jika nama kosong
+
+  fetch(URL_WEB_APP, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nama: namaMurid, aktivitas: namaAktivitas, status_skor: statusSkor })
+  })
+  .then(() => console.log(`Berhasil mengirim: ${namaAktivitas}`))
+  .catch(err => console.error("Gagal mengirim data progres:", err));
+}
+
+// Audio context for sound effects
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playSound(type) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  gain.gain.value = 0.15;
+  if (type === 'correct') { osc.frequency.value = 523; osc.type = 'sine'; }
+  else if (type === 'wrong') { osc.frequency.value = 200; osc.type = 'sawtooth'; }
+  else { osc.frequency.value = 440; osc.type = 'sine'; }
+  osc.start(); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+  osc.stop(audioCtx.currentTime + 0.3);
+}
+
+// Scores
+let scores = { scramble: 0, susun: 0, jodoh: 0, quiz: 0 };
+
+// Navigation dengan proteksi Pengisian Nama
+function showPage(id) {
+  // Validasi agar murid wajib mengisi nama sebelum membuka modul belajar/permainan
+  if (id !== 'home' && id !== 'scores') {
+    const namaInput = document.getElementById('nama-murid').value.trim();
+    if (!namaInput) {
+      alert("⚠️ Silakan tulis nama kamu terlebih dahulu pada kotak yang disediakan!");
+      return;
+    }
+  }
+
+  playSound('click');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (id === 'materi') renderMateri();
+  if (id === 'scores') renderScores();
+  lucide.createIcons();
+}
+
+// MATERI
+const materiData = [
+  { title: "Penciptaan Nabi Adam a.s.", icon: "🌍", content: "<b>Nabi Adam diciptakan dari tanah.</b><br><br>Allah Swt. menciptakan Nabi Adam a.s. dari tanah liat yang dibentuk dengan sebaik-baiknya. Kemudian Allah meniupkan ruh ke dalamnya sehingga Nabi Adam menjadi hidup.<br><br>🏺 <b>Nabi Adam adalah manusia pertama</b> yang diciptakan Allah di muka bumi. Allah mengajarkan kepada Adam nama-nama segala sesuatu." },
+  { title: "Kisah Buah Khuldi", icon: "🍎", content: "<b>Larangan Allah Swt.</b><br><br>Allah melarang Nabi Adam dan Hawa mendekati sebuah pohon (buah khuldi) di surga.<br><br>😈 <b>Godaan Iblis</b><br>Iblis membujuk dan menggoda Nabi Adam dan Hawa agar memakan buah tersebut.<br><br>❌ <b>Nabi Adam dan Hawa memakan buah khuldi</b><br>Akhirnya mereka tergoda dan memakan buah yang dilarang." },
+  { title: "Taubat Nabi Adam a.s.", icon: "🤲", content: "<b>Menyadari kesalahan</b><br><br>After memakan buah khuldi, Nabi Adam dan Hawa menyadari kesalahan mereka.<br><br>🙏 <b>Memohon ampun kepada Allah Swt.</b><br>Mereka berdoa: <em>\"Rabbana zhalamna anfusana wa in lam taghfir lana wa tarhamna lanakunanna minal khasirin.\"</em><br><br>✅ Allah Maha Pengampun dan menerima taubat mereka." },
+  { title: "Sikap yang Dapat Diteladani", icon: "⭐", content: "Dari kisah Nabi Adam a.s., kita belajar:<br><br>1️⃣ <b>Taat kepada Allah</b> – Menjalankan semua perintah-Nya<br><br>2️⃣ <b>Menjauhi larangan</b> – Tidak melakukan apa yang dilarang Allah<br><br>3️⃣ <b>Segera bertaubat</b> – Jika berbuat salah, segera memohon ampun kepada Allah Swt.<br><br>🌟 <em>\"Sesungguhnya Allah menyukai orang-orang yang bertaubat.\"</em>" }
+];
+let materiIdx = 0;
+function renderMateri() {
+  const d = materiData[materiIdx];
+  document.getElementById('materi-content').innerHTML = `
+    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+      <div class="text-4xl mb-3">${d.icon}</div>
+      <h3 class="text-xl font-extrabold text-emerald-800 mb-3">${d.title}</h3>
+      <div class="text-gray-700 leading-relaxed text-base">${d.content}</div>
+      <div class="mt-4 bg-emerald-50 rounded-xl p-3 text-sm text-emerald-700">📖 Halaman ${materiIdx+1} dari ${materiData.length}</div>
+    </div>`;
+  document.getElementById('btn-prev').style.visibility = materiIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = materiIdx === materiData.length - 1 ? 'Selesai ✓' : 'Lanjut';
+}
+function materiNav(dir) {
+  playSound('click');
+  if (dir === 1 && materiIdx === materiData.length - 1) { 
+    // TRIGGER: Murid menyelesaikan seluruh halaman materi
+    kirimProgres("Membaca Materi Nabi Adam", "Selesai Sempurna");
+    showPage('home'); 
+    return; 
+  }
+  materiIdx = Math.max(0, Math.min(materiData.length - 1, materiIdx + dir));
+  renderMateri(); lucide.createIcons();
+}
+
+// SCRAMBLE
+const scrambleWords = [
+  { scrambled: "HATNA", answer: "TANAH" },
+  { scrambled: "AWAH", answer: "HAWA" },
+  { scrambled: "DILUKH", answer: "KHULDI" },
+  { scrambled: "SILBI", answer: "IBLIS" },
+  { scrambled: "TABUAT", answer: "TAUBAT" }
+];
+let scrambleIdx = 0, scrambleScore = 0;
+function startGame(type) {
+  if (type === 'scramble') { scrambleIdx = 0; scrambleScore = 0; showPage('scramble'); renderScramble(); }
+  else if (type === 'susun') { susunIdx = 0; susunScore = 0; showPage('susun'); renderSusun(); }
+  else if (type === 'jodoh') { showPage('jodoh'); renderJodoh(); }
+}
+function renderScramble() {
+  if (scrambleIdx >= scrambleWords.length) {
+    scores.scramble = Math.max(scores.scramble, scrambleScore);
+    
+    // TRIGGER: Mengirim hasil game Scramble Kata
+    kirimProgres("Game Scramble Kata", `Skor: ${scrambleScore}/${scrambleWords.length}`);
+    
+    document.getElementById('scramble-area').innerHTML = `
+      <div class="bg-white rounded-2xl p-6 shadow-lg text-center fade-in">
+        <div class="text-5xl mb-3">🎉</div>
+        <h3 class="text-xl font-bold text-purple-700">Selesai!</h3>
+        <p class="text-lg mt-2">Skor: <b>${scrambleScore}/${scrambleWords.length}</b></p>
+        <button onclick="startGame('scramble')" class="mt-4 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-xl transition">Ulangi 🔄</button>
+      </div>`;
+    return;
+  }
+  const w = scrambleWords[scrambleIdx];
+  document.getElementById('scramble-area').innerHTML = `
+    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+      <p class="text-sm text-gray-500 mb-2">Soal ${scrambleIdx+1}/${scrambleWords.length}</p>
+      <div class="text-3xl font-extrabold text-purple-600 tracking-widest mb-4">${w.scrambled}</div>
+      <input id="scramble-input" type="text" class="w-full border-2 border-purple-200 rounded-xl p-3 text-lg font-bold text-center uppercase focus:border-purple-500 outline-none" placeholder="Ketik jawaban..." onkeydown="if(event.key==='Enter')checkScramble()">
+      <button onclick="checkScramble()" class="mt-3 w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-xl transition">Jawab ✓</button>
+      <div id="scramble-feedback" class="mt-3 text-center font-bold"></div>
+    </div>`;
+}
+function checkScramble() {
+  const input = document.getElementById('scramble-input').value.trim().toUpperCase();
+  const correct = scrambleWords[scrambleIdx].answer;
+  if (input === correct) { scrambleScore++; playSound('correct'); document.getElementById('scramble-feedback').innerHTML = '<span class="text-green-600">✅ Benar!</span>'; }
+  else { playSound('wrong'); document.getElementById('scramble-feedback').innerHTML = `<span class="text-red-500">❌ Jawaban: ${correct}</span>`; }
+  setTimeout(() => { scrambleIdx++; renderScramble(); }, 1200);
+}
+
+// SUSUN KATA
+const susunData = [
+  { words: ["Adam","manusia","pertama","adalah","Nabi"], answer: "Nabi Adam adalah manusia pertama" },
+  { words: ["dari","diciptakan","tanah","Adam","Nabi"], answer: "Nabi Adam diciptakan dari tanah" },
+  { words: ["khuldi","buah","larangan","adalah","Buah"], answer: "Buah khuldi adalah buah larangan" },
+  { words: ["bertaubat","harus","segera","Kita"], answer: "Kita harus segera bertaubat" }
+];
+let susunIdx = 0, susunScore = 0;
+function renderSusun() {
+  if (susunIdx >= susunData.length) {
+    scores.susun = Math.max(scores.susun, susunScore);
+    
+    // TRIGGER: Mengirim hasil game Susun Kata
+    kirimProgres("Game Susun Kata", `Skor: ${susunScore}/${susunData.length}`);
+    
+    document.getElementById('susun-area').innerHTML = `
+      <div class="bg-white rounded-2xl p-6 shadow-lg text-center fade-in">
+        <div class="text-5xl mb-3">🎉</div>
+        <h3 class="text-xl font-bold text-pink-700">Selesai!</h3>
+        <p class="text-lg mt-2">Skor: <b>${susunScore}/${susunData.length}</b></p>
+        <button onclick="startGame('susun')" class="mt-4 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-xl transition">Ulangi 🔄</button>
+      </div>`;
+    return;
+  }
+  const s = susunData[susunIdx];
+  const shuffled = [...s.words].sort(() => Math.random() - 0.5);
+  window.susunSelected = [];
+  document.getElementById('susun-area').innerHTML = `
+    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+      <p class="text-sm text-gray-500 mb-2">Soal ${susunIdx+1}/${susunData.length}</p>
+      <div id="susun-answer" class="min-h-[50px] border-2 border-dashed border-pink-300 rounded-xl p-3 mb-4 flex flex-wrap gap-2"></div>
+      <div id="susun-words" class="flex flex-wrap gap-2 mb-4">${shuffled.map((w,i) => `<button onclick="pickSusunWord(this,'${w}')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 font-bold py-2 px-4 rounded-lg transition">${w}</button>`).join('')}</div>
+      <button onclick="checkSusun()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-xl transition">Periksa ✓</button>
+      <button onclick="resetSusun()" class="w-full mt-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 rounded-xl transition">Reset</button>
+      <div id="susun-feedback" class="mt-3 text-center font-bold"></div>
+    </div>`;
+}
+function pickSusunWord(btn, word) {
+  playSound('click'); btn.style.display = 'none';
+  window.susunSelected.push(word);
+  document.getElementById('susun-answer').innerHTML = window.susunSelected.map(w => `<span class="bg-pink-500 text-white font-bold py-1 px-3 rounded-lg">${w}</span>`).join('');
+}
+function resetSusun() { renderSusun(); }
+function checkSusun() {
+  const userAnswer = window.susunSelected.join(' ');
+  const correct = susunData[susunIdx].answer;
+  if (userAnswer === correct) { susunScore++; playSound('correct'); document.getElementById('susun-feedback').innerHTML = '<span class="text-green-600">✅ Hebat! Jawaban benar.</span>'; }
+  else { playSound('wrong'); document.getElementById('susun-feedback').innerHTML = `<span class="text-red-500">❌ Jawaban: ${correct}</span>`; }
+  setTimeout(() => { susunIdx++; renderSusun(); }, 1500);
+}
+
+// JODOH (Matching)
+function renderJodoh() {
+  const pairs = [
+    { left: "Nabi Adam", right: "Manusia pertama" },
+    { left: "Buah Khuldi", right: "Buah larangan" },
+    { left: "Iblis", right: "Menggoda manusia" },
+    { left: "Taubat", right: "Memohon ampun" }
+  ];
+  const rightShuffled = [...pairs].sort(() => Math.random() - 0.5);
+  window.jodohState = { selected: null, matched: [], pairs };
+  const area = document.getElementById('jodoh-area');
+  area.innerHTML = `
+    <div class="bg-white rounded-2xl p-6 shadow-lg fade-in">
+      <p class="text-sm text-gray-500 mb-4">Klik pasangan yang benar!</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-3">${pairs.map((p,i) => `<button id="jl-${i}" onclick="jodohPick('left',${i})" class="w-full bg-orange-100 hover:bg-orange-200 text-orange-800 font-bold py-3 px-4 rounded-xl transition text-left">${p.left}</button>`).join('')}</div>
+        <div class="space-y-3">${rightShuffled.map((p,i) => `<button id="jr-${i}" data-val="${p.right}" onclick="jodohPick('right',${i})" class="w-full bg-teal-100 hover:bg-teal-200 text-teal-800 font-bold py-3 px-4 rounded-xl transition text-left">${p.right}</button>`).join('')}</div>
+      </div>
+      <div id="jodoh-feedback" class="mt-4 text-center font-bold"></div>
+    </div>`;
+}
+function jodohPick(side, idx) {
+  playSound('click');
+  const st = window.jodohState;
+  if (!st.selected) { st.selected = { side, idx }; document.getElementById((side==='left'?'jl-':'jr-')+idx).classList.add('ring-4','ring-amber-400'); }
+  else {
+    if (st.selected.side === side) {
+      document.getElementById((side==='left'?'jl-':'jr-')+st.selected.idx).classList.remove('ring-4','ring-amber-400');
+      st.selected = { side, idx }; document.getElementById((side==='left'?'jl-':'jr-')+idx).classList.add('ring-4','ring-amber-400');
+      return;
+    }
+    let leftIdx = side === 'left' ? idx : st.selected.idx;
+    let rightIdx = side === 'right' ? idx : st.selected.idx;
+    const leftVal = st.pairs[leftIdx].right;
+    const rightVal = document.getElementById('jr-'+rightIdx).dataset.val;
+    document.getElementById('jl-'+st.selected.idx).classList.remove('ring-4','ring-amber-400');
+    document.getElementById('jr-'+(side==='right'?idx:st.selected.idx)).classList.remove('ring-4','ring-amber-400');
+    if (leftVal === rightVal) {
+      playSound('correct'); st.matched.push(leftIdx);
+      document.getElementById('jl-'+leftIdx).classList.add('bg-green-200','text-green-800'); document.getElementById('jl-'+leftIdx).disabled = true;
+      document.getElementById('jr-'+rightIdx).classList.add('bg-green-200','text-green-800'); document.getElementById('jr-'+rightIdx).disabled = true;
+      if (st.matched.length === st.pairs.length) {
+        scores.jodoh = Math.max(scores.jodoh, 4);
+        
+        // TRIGGER: Mengirim data ketika game menjodohkan selesai sempurna
+        kirimProgres("Game Menjodohkan", "Selesai (Benar Semua)");
+        
+        document.getElementById('jodoh-feedback').innerHTML = '<span class="text-green-600 text-lg">🎉 Semua cocok! Hebat!</span><br><button onclick="renderJodoh()" class="mt-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-xl">Ulangi 🔄</button>';
+      }
+    } else { playSound('wrong'); document.getElementById('jodoh-feedback').innerHTML = '<span class="text-red-500">❌ Tidak cocok, coba lagi!</span>'; setTimeout(()=>document.getElementById('jodoh-feedback').innerHTML='',1000); }
+    st.selected = null;
+  }
+}
+
+// QUIZ
+const quizData = [
+  { q: "Nabi Adam a.s. diciptakan dari …", o: ["Api","Tanah","Air","Cahaya"], a: 1 },
+  { q: "Nabi Adam adalah manusia ke- …", o: ["Pertama","Kedua","Ketiga","Keempat"], a: 0 },
+  { q: "Buah yang dilarang dimakan oleh Nabi Adam adalah …", o: ["Buah Anggur","Buah Khuldi","Buah Apel","Buah Kurma"], a: 1 },
+  { q: "Siapa yang menggoda Nabi Adam untuk memakan buah khuldi?", o: ["Malaikat","Iblis","Manusia","Jin baik"], a: 1 },
+  { q: "Istri Nabi Adam bernama …", o: ["Maryam","Hawa","Sarah","Asiyah"], a: 1 },
+  { q: "Setelah memakan buah khuldi, Nabi Adam …", o: ["Merasa senang","Menyesal dan bertaubat","Marah","Diam saja"], a: 1 },
+  { q: "Doa taubat Nabi Adam dimulai dengan …", o: ["Rabbana zhalamna","Alhamdulillah","Subhanallah","Astaghfirullah"], a: 0 },
+  { q: "Allah bersifat Maha …", o: ["Pengampun","Pelit","Lalai","Lupa"], a: 0 },
+  { q: "Sikap yang diteladani dari Nabi Adam adalah …", o: ["Sombong","Segera bertaubat","Malas","Iri hati"], a: 1 },
+  { q: "Nabi Adam ditempatkan oleh Allah di …", o: ["Bumi","Surga","Bulan","Laut"], a: 1 },
+  { q: "Yang mengajarkan nama-nama benda kepada Nabi Adam adalah …", o: ["Iblis","Malaikat","Allah Swt.","Jin"], a: 2 },
+  { q: "Iblis menolak sujud kepada Adam karena merasa …", o: ["Takut","Sombong","Malu","Lemah"], a: 1 },
+  { q: "Menjauhi larangan Allah termasuk sikap …", o: ["Taat","Durhaka","Malas","Ragu"], a: 0 },
+  { q: "Kita harus segera … jika berbuat salah", o: ["Diam","Menyalahkan orang","Bertaubat","Lari"], a: 2 },
+  { q: "Kisah Nabi Adam mengajarkan kita untuk selalu …", o: ["Sombong","Patuh kepada Allah","Iri","Marah"], a: 1 }
+];
+let quizAnswers = [];
+function renderQuiz() {
+  quizAnswers = new Array(quizData.length).fill(-1);
+  let html = '<div class="space-y-4">';
+  quizData.forEach((q, i) => {
+    html += `<div class="bg-white rounded-2xl p-4 shadow fade-in" style="animation-delay:${i*0.05}s">
+      <p class="font-bold text-gray-800 mb-2">${i+1}. ${q.q}</p>
+      <div class="grid gap-2">${q.o.map((o,j) => `<button id="q${i}o${j}" onclick="pickQuiz(${i},${j})" class="text-left bg-gray-100 hover:bg-cyan-100 border-2 border-transparent py-2 px-4 rounded-xl transition font-medium">${String.fromCharCode(97+j)}. ${o}</button>`).join('')}</div>
+    </div>`;
+  });
+  html += `<button onclick="submitQuiz()" class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-4 rounded-2xl text-lg shadow-lg transition mt-4">Kirim Jawaban ✓</button></div>`;
+  document.getElementById('quiz-area').innerHTML = html;
+}
+function pickQuiz(qi, oi) {
+  playSound('click'); quizAnswers[qi] = oi;
+  for (let j = 0; j < quizData[qi].o.length; j++) {
+    const btn = document.getElementById(`q${qi}o${j}`);
+    btn.classList.remove('border-cyan-500','bg-cyan-50');
+  }
+  document.getElementById(`q${qi}o${oi}`).classList.add('border-cyan-500','bg-cyan-50');
+}
+function submitQuiz() {
+  let correct = 0;
+  quizData.forEach((q, i) => { if (quizAnswers[i] === q.a) correct++; });
+  const nilai = Math.round((correct / quizData.length) * 100);
+  scores.quiz = Math.max(scores.quiz, nilai);
+  
+  // TRIGGER: Mengirim Nilai Uji Kemampuan (Kuis Esensial) ke Spreadsheet
+  kirimProgres("Kuis Uji Kemampuan", `Nilai: ${nilai} (${correct}/${quizData.length} Benar)`);
+
+  let msg = nilai >= 80 ? "Sangat Baik! 🌟" : nilai >= 60 ? "Bagus! 👍" : "Ayo belajar lagi! 💪";
+  let certBtn = nilai >= 80 ? `<button onclick="showCert(${nilai})" class="mt-3 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-xl transition">Lihat Sertifikat 🏅</button>` : '';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="bg-white rounded-2xl p-8 shadow-lg text-center fade-in">
+      <div class="text-5xl mb-4">${nilai >= 80 ? '🏆' : nilai >= 60 ? '👏' : '📚'}</div>
+      <h3 class="text-2xl font-extrabold text-cyan-800">Hasil Uji Kemampuan</h3>
+      <div class="mt-4 space-y-2">
+        <p class="text-lg">✅ Benar: <b class="text-green-600">${correct}</b></p>
+        <p class="text-lg">❌ Salah: <b class="text-red-500">${quizData.length - correct}</b></p>
+        <div class="mt-4 bg-gray-200 rounded-full h-4 overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-cyan-500 h-full rounded-full transition-all" style="width:${nilai}%"></div></div>
+        <p class="text-2xl font-extrabold text-cyan-700 mt-2">Nilai: ${nilai}</p>
+        <p class="text-lg font-bold text-emerald-600">${msg}</p>
+      </div>
+      ${certBtn}
+      <button onclick="showPage('quiz');renderQuiz()" class="mt-3 block w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 rounded-xl transition">Ulangi 🔄</button>
+    </div>`;
+  playSound(nilai >= 60 ? 'correct' : 'wrong');
+}
+function showCert(nilai) { document.getElementById('cert-score').textContent = `Nilai: ${nilai}/100`; showPage('cert'); }
+
+// SCORES
+function renderScores() {
+  const area = document.getElementById('scores-area');
+  const items = [
+    { label: "Scramble Kata", score: scores.scramble, max: scrambleWords.length, icon: "🔤" },
+    { label: "Susun Kata", score: scores.susun, max: susunData.length, icon: "📝" },
+    { label: "Menjodohkan", score: scores.jodoh, max: 4, icon: "🔗" },
+    { label: "Uji Kemampuan", score: scores.quiz, max: 100, icon: "📋", isPercent: true }
+  ];
+  area.innerHTML = items.map(it => {
+    const pct = it.isPercent ? it.score : Math.round((it.score/it.max)*100);
+    const stars = Math.round(pct / 20);
+    return `<div class="bg-white rounded-2xl p-4 shadow mb-4 fade-in">
+      <div class="flex items-center gap-3 mb-2"><span class="text-2xl">${it.icon}</span><span class="font-bold text-gray-800">${it.label}</span></div>
+      <div class="bg-gray-200 rounded-full h-3 overflow-hidden mb-2"><div class="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full" style="width:${pct}%"></div></div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-600">${it.isPercent?it.score+'/100':it.score+'/'+it.max}</span><span>${'⭐'.repeat(stars)}${'☆'.repeat(5-stars)}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// Init quiz on page show
+const origShowPage = showPage;
+window.showPageOrig = showPage;
+const _sp = showPage;
+// Override to trigger quiz render
+const realShow = showPage;
+window.showPage = function(id) {
+  realShow(id);
+  if (id === 'quiz') renderQuiz();
+};
+// Fix: reassign
+showPage = window.showPage;
+
+// Element SDK
+const defaultConfig = {
+  app_title: "Belajar Kisah Nabi Adam a.s.",
+  background_color: "#ecfdf5",
+  surface_color: "#ffffff",
+  text_color: "#065f46",
+  primary_action: "#10b981",
+  secondary_action: "#0891b2",
+  font_family: "Nunito",
+  font_size: 16
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const title = config.app_title || defaultConfig.app_title;
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const primary = config.primary_action || defaultConfig.primary_action;
+    const secondary = config.secondary_action || defaultConfig.secondary_action;
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+
+    document.getElementById('main-title').textContent = title;
+    document.getElementById('app').style.background = `linear-gradient(135deg, ${bg}, ${surface})`;
+    document.body.style.fontFamily = `${font}, Nunito, sans-serif`;
+    document.body.style.fontSize = size + 'px';
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+      { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["app_title", config.app_title || defaultConfig.app_title]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fd29dd0d35e0557',t:'MTc3OTAyMDg0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
